@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sana Bir Mesajım Var ❤️</title>
+<style>
+body {
+  background: black;
+  color: white;
+  font-family: monospace;
+  padding: 15px;
+  overflow: hidden;
+}
+#messages {
+  font-size: 20px;
+  line-height: 1.7;
+}
+</style>
+</head>
+<body>
+<div id="messages"></div>
+
+<script>
+let i = 1;
+const colors = [
+  "#ff3333", "#33ff66", "#3399ff",
+  "#ffff33", "#ff33ff", "#33ffff", "#ffffff"
+];
+
+setInterval(() => {
+  const line = document.createElement("div");
+  line.textContent = i + " - seni seviyorum";
+  line.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+  document.getElementById("messages").appendChild(line);
+  i++;
+
+  if (document.getElementById("messages").children.length > 100) {
+    document.getElementById("messages").firstChild.remove();
+  }
+}, 100);
+</script>
+</body>
+</html>
