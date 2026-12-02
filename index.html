@@ -15,26 +15,30 @@ html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    min-height: 100%;
+    height: 100%;
     background: #000;
-    overflow-x: hidden;
-}
-
-body {
-    color: white;
+    overflow: hidden;
     font-family: monospace;
-    padding: 10px;
-    overflow-wrap: anywhere;
 }
 
 #messages {
     width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px;
     font-size: 19px;
     line-height: 1.6;
+    overflow-wrap: anywhere;
+    scrollbar-width: none;
+}
+
+#messages::-webkit-scrollbar {
+    display: none;
 }
 
 .line {
-    animation: appear 0.1s ease;
+    animation: appear 0.15s ease;
 }
 
 @keyframes appear {
@@ -78,20 +82,22 @@ function addMessage() {
     messages.appendChild(line);
     i++;
 
-    while (messages.children.length > 1000) {
+    // Otomatik olarak en alta kaydır
+    messages.scrollTop = messages.scrollHeight;
+
+    // Belleği korumak için eski satırları temizle
+    while (messages.children.length > 500) {
         messages.firstChild.remove();
     }
+}
 
-    // Her yeni yazıda ekranı aşağı indir
-    requestAnimationFrame(() => {
-        const page = document.scrollingElement;
-        page.scrollTop = page.scrollHeight;
-    });
+// Başlangıçta birkaç satır oluştur
+for (let j = 0; j < 15; j++) {
+    addMessage();
 }
 
 // Hızlı yazı akışı
-setInterval(addMessage, 35);
-
+setInterval(addMessage, 50);
 </script>
 
 </body>
