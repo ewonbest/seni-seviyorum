@@ -4,95 +4,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>ewonunbetulu ❤️</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
 body {
-    background: #000;
+    background: black;
     color: white;
     font-family: monospace;
     margin: 0;
     padding: 10px;
+    min-height: 100vh;
 }
 
 #messages {
-    width: 100%;
     font-size: 19px;
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
 .line {
-    animation: appear 0.15s ease;
+    animation: appear 0.12s ease;
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 </style>
 </head>
 
 <body>
-
 <div id="messages"></div>
 
 <script>
 let i = 1;
 
 const colors = [
-    "#ff3333",
-    "#33ff66",
-    "#3399ff",
-    "#ffff33",
-    "#ff33ff",
-    "#33ffff",
-    "#ffffff",
-    "#ff8800",
-    "#ff66aa",
+    "#ff3333", "#33ff66", "#3399ff",
+    "#ffff33", "#ff33ff", "#33ffff",
+    "#ffffff", "#ff8800", "#ff66aa",
     "#aa66ff"
 ];
 
 const messages = document.getElementById("messages");
 
 setInterval(() => {
-
     const line = document.createElement("div");
 
     line.className = "line";
-
     line.textContent = i + " - seni seviyorum ❤️";
 
     line.style.color =
         colors[Math.floor(Math.random() * colors.length)];
 
     messages.appendChild(line);
-
     i++;
 
-    // Otomatik aşağı kaydırma
-    window.scrollTo({
-        top: document.body.scrollHeight,
-        behavior: "smooth"
+    // Yeni yazıya otomatik kaydır
+    line.scrollIntoView({
+        behavior: "auto",
+        block: "end"
     });
 
-    // 1000 satıra kadar yazı tut
+    // Eski yazıları silme
     while (messages.children.length > 1000) {
-        messages.removeChild(messages.firstChild);
+        messages.firstChild.remove();
     }
 
 }, 70);
-
 </script>
-
 </body>
 </html>
