@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>ewonunbetulu ❤️</title>
 
 <style>
@@ -22,14 +23,17 @@ html, body {
 }
 
 #messages {
+    position: fixed;
+    inset: 0;
     width: 100%;
     height: 100%;
-    overflow-y: auto;
+    overflow-y: scroll;
     overflow-x: hidden;
     padding: 10px;
     font-size: 19px;
     line-height: 1.6;
     overflow-wrap: anywhere;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
 }
 
@@ -38,12 +42,16 @@ html, body {
 }
 
 .line {
-    animation: appear 0.15s ease;
+    animation: appear 0.12s ease;
 }
 
 @keyframes appear {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 </style>
 </head>
@@ -71,33 +79,43 @@ const colors = [
 const messages = document.getElementById("messages");
 
 function addMessage() {
+
     const line = document.createElement("div");
 
     line.className = "line";
+
     line.textContent = i + " - seni seviyorum ❤️";
 
     line.style.color =
         colors[Math.floor(Math.random() * colors.length)];
 
     messages.appendChild(line);
+
     i++;
 
-    // Otomatik olarak en alta kaydır
+    // Her yeni yazıda otomatik aşağı kaydır
     messages.scrollTop = messages.scrollHeight;
 
-    // Belleği korumak için eski satırları temizle
+    // Eski yazıları temizle
     while (messages.children.length > 500) {
         messages.firstChild.remove();
     }
+
 }
 
-// Başlangıçta birkaç satır oluştur
-for (let j = 0; j < 15; j++) {
+// İlk yazılar
+for (let j = 0; j < 20; j++) {
     addMessage();
 }
 
-// Hızlı yazı akışı
-setInterval(addMessage, 50);
+// Yazı hızı
+setInterval(addMessage, 35);
+
+// Ekran yönü değişince de aşağı kaydır
+window.addEventListener("resize", () => {
+    messages.scrollTop = messages.scrollHeight;
+});
+
 </script>
 
 </body>
