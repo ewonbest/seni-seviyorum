@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Seni-seviyorum</title>
+<title>ewonunbetulu ❤️</title>
 
 <style>
 * {
@@ -17,19 +17,18 @@ body {
     color: white;
     font-family: monospace;
     margin: 0;
-    padding: 12px;
-    overflow: hidden;
+    padding: 10px;
 }
 
 #messages {
+    width: 100%;
     font-size: 19px;
     line-height: 1.6;
-    overflow: hidden;
     overflow-wrap: anywhere;
 }
 
 .line {
-    animation: appear 0.2s ease;
+    animation: appear 0.15s ease;
 }
 
 @keyframes appear {
@@ -57,7 +56,10 @@ const colors = [
     "#ffff33",
     "#ff33ff",
     "#33ffff",
-    "#ffffff"
+    "#ffffff",
+    "#ff8800",
+    "#ff66aa",
+    "#aa66ff"
 ];
 
 const messages = document.getElementById("messages");
@@ -68,7 +70,7 @@ setInterval(() => {
 
     line.className = "line";
 
-    line.textContent = i + " - seni seviyorum";
+    line.textContent = i + " - seni seviyorum ❤️";
 
     line.style.color =
         colors[Math.floor(Math.random() * colors.length)];
@@ -77,11 +79,18 @@ setInterval(() => {
 
     i++;
 
-    while (messages.children.length > 100) {
+    // Otomatik aşağı kaydırma
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+
+    // 1000 satıra kadar yazı tut
+    while (messages.children.length > 1000) {
         messages.removeChild(messages.firstChild);
     }
 
-}, 100);
+}, 70);
 
 </script>
 
