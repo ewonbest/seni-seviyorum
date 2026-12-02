@@ -3,44 +3,87 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sana Bir Mesajım Var ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Seni-seviyorum</title>
+
 <style>
-body {
-  background: black;
-  color: white;
-  font-family: monospace;
-  padding: 15px;
-  overflow: hidden;
+* {
+    box-sizing: border-box;
 }
+
+body {
+    background: #000;
+    color: white;
+    font-family: monospace;
+    margin: 0;
+    padding: 12px;
+    overflow: hidden;
+}
+
 #messages {
-  font-size: 20px;
-  line-height: 1.7;
+    font-size: 19px;
+    line-height: 1.6;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.line {
+    animation: appear 0.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 </style>
 </head>
+
 <body>
+
 <div id="messages"></div>
 
 <script>
 let i = 1;
+
 const colors = [
-  "#ff3333", "#33ff66", "#3399ff",
-  "#ffff33", "#ff33ff", "#33ffff", "#ffffff"
+    "#ff3333",
+    "#33ff66",
+    "#3399ff",
+    "#ffff33",
+    "#ff33ff",
+    "#33ffff",
+    "#ffffff"
 ];
 
+const messages = document.getElementById("messages");
+
 setInterval(() => {
-  const line = document.createElement("div");
-  line.textContent = i + " - seni seviyorum";
-  line.style.color = colors[Math.floor(Math.random() * colors.length)];
 
-  document.getElementById("messages").appendChild(line);
-  i++;
+    const line = document.createElement("div");
 
-  if (document.getElementById("messages").children.length > 100) {
-    document.getElementById("messages").firstChild.remove();
-  }
+    line.className = "line";
+
+    line.textContent = i + " - seni seviyorum";
+
+    line.style.color =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    messages.appendChild(line);
+
+    i++;
+
+    while (messages.children.length > 100) {
+        messages.removeChild(messages.firstChild);
+    }
+
 }, 100);
+
 </script>
+
 </body>
 </html>
